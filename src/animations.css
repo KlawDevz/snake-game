@@ -1,0 +1,124 @@
+/* Animations et transitions avancées */
+
+@keyframes snakeMove {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes foodGlow {
+    0%, 100% { 
+        filter: drop-shadow(0 0 2px #e53e3e);
+        transform: scale(1);
+    }
+    50% { 
+        filter: drop-shadow(0 0 8px #e53e3e);
+        transform: scale(1.1);
+    }
+}
+
+@keyframes scorePop {
+    0% { 
+        transform: translateY(0) scale(0);
+        opacity: 0;
+    }
+    50% { 
+        transform: translateY(-20px) scale(1.2);
+        opacity: 1;
+    }
+    100% { 
+        transform: translateY(-40px) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes gameOverFade {
+    from { 
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to { 
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Animations appliquées */
+.snake-segment {
+    transition: all 0.1s ease;
+}
+
+.snake-head {
+    animation: snakeMove 0.5s ease-in-out infinite;
+}
+
+.food {
+    animation: foodGlow 1s ease-in-out infinite;
+}
+
+.score-popup {
+    position: absolute;
+    color: #48bb78;
+    font-weight: bold;
+    font-size: 1.2rem;
+    pointer-events: none;
+    animation: scorePop 1s ease-out;
+}
+
+.game-over-overlay {
+    animation: gameOverFade 0.5s ease-out;
+}
+
+/* Transition entre écrans */
+.screen {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.screen.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}
+
+.screen.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Boutons animés */
+.btn-primary, .btn-secondary {
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before, .btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before, .btn-secondary:hover::before {
+    left: 100%;
+}
+
+/* Responsive animations */
+@media (max-width: 768px) {
+    .score-popup {
+        font-size: 1rem;
+    }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -6,6 +6,10 @@
     <title>🐍 Snake Game - Jeu Classique</title>
     <meta name="description" content="Un jeu Snake classique et moderne avec design responsive">
     <link rel="stylesheet" href="src/styles.css">
+    <link rel="stylesheet" href="src/animations.css">
+    <link rel="stylesheet" href="src/themes.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#48bb78">
 </head>
 <body>
     <div class="container">
@@ -16,6 +20,12 @@
                 <span class="high-score">Meilleur: <span id="high-score">0</span></span>
             </div>
         </header>
+
+        <button class="theme-toggle" id="theme-toggle" aria-label="Changer de thème">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zM12 4c-0.55 0-1-0.45-1-1s0.45-1 1-1 1 0.45 1 1-0.45 1-1 1zm0 16c-0.55 0-1-0.45-1-1s0.45-1 1-1 1 0.45 1 1-0.45 1-1 1z"/>
+            </svg>
+        </button>
 
         <main>
             <div class="game-container">
@@ -42,6 +52,12 @@
                 <button id="pause-btn" class="btn-secondary" disabled>Pause</button>
                 <button id="reset-btn" class="btn-secondary">Recommencer</button>
             </div>
+
+            <section class="leaderboard" aria-label="Classement">
+                <h2>🏆 Leaderboard</h2>
+                <p id="leaderboard-status">Local mode (Supabase non configuré)</p>
+                <ol id="leaderboard-list"></ol>
+            </section>
         </main>
 
         <footer>
@@ -49,6 +65,20 @@
         </footer>
     </div>
 
+    <script src="src/leaderboard.js"></script>
     <script src="src/game.js"></script>
+    <script src="src/audio.js"></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(registration => {
+                    console.log('SW registered: ', registration);
+                })
+                .catch(registrationError => {
+                    console.log('SW registration failed: ', registrationError);
+                });
+        }
+    </script>
 </body>
 </html>

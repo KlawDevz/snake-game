@@ -23,8 +23,11 @@ class SnakeGame {
         this.pauseBtn = document.getElementById('pause-btn');
         this.resetBtn = document.getElementById('reset-btn');
         
+        this.themeToggle = document.getElementById('theme-toggle');
+        
         this.initializeGame();
         this.setupEventListeners();
+        this.setupTheme();
     }
     
     initializeGame() {
@@ -156,15 +159,30 @@ class SnakeGame {
             this.updateScore();
             this.generateFood();
             
+            // Play eat sound
+            if (window.gameAudio) {
+                window.gameAudio.play('eat');
+            }
+            
             // Increase speed every 50 points
             if (this.score % 50 === 0) {
                 this.gameSpeed = Math.max(50, this.gameSpeed - 10);
                 clearInterval(this.gameLoop);
                 this.gameLoop = setInterval(() => this.update(), this.gameSpeed);
+                
+                // Play level up sound
+                if (window.gameAudio) {
+                    window.gameAudio.play('levelUp');
+                }
             }
         } else {
             // Remove tail if no food eaten
             this.snake.pop();
+            
+            // Play move sound
+            if (window.gameAudio && this.gameRunning) {
+                window.gameAudio.play('move');
+            }
         }
         
         this.draw();
@@ -239,10 +257,31 @@ class SnakeGame {
         this.ctx.fill();
     }
     
+    setupTheme() {
+        // Load saved theme or use system preference
+        const savedTheme = localStorage.getItem('snakeTheme') || 'system';
+        this.setTheme(savedTheme);
+        
+        this.themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+            this.setTheme(nextTheme);
+        });
+    }
+    
+    setTheme(theme) {
+        if (theme === 'system') {
+            document.documentElement.removeAttribute('data-theme');
+        } else {
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+        localStorage.setItem('snakeTheme', theme);
+    }
+
     updateScore() {
         this.scoreElement.textContent = this.score;
         this.highScoreElement.textContent = this.highScore;
-        
+
         if (this.score > this.highScore) {
             this.highScore = this.score;
             localStorage.setItem('snakeHighScore', this.highScore);
@@ -256,6 +295,15 @@ class SnakeGame {
         this.startBtn.disabled = false;
         this.pauseBtn.disabled = true;
         
+        // Play game over sound
+        if (window.gameAudio) {
+            window.gameAudio.play('gameOver');
+        }
+        
+        if (window.snakeLeaderboard && this.score > 0) {
+            window.snakeLeaderboard.submit(this.score, 'Kram');
+        }
+
         alert(`Game Over! Votre score: ${this.score}`);
     }
 }

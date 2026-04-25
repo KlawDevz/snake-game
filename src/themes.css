@@ -1,0 +1,156 @@
+/* System theme detection */
+:root {
+    --bg-primary: #667eea;
+    --bg-secondary: #764ba2;
+    --text-primary: #ffffff;
+    --text-secondary: #e2e8f0;
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+    --button-primary: #48bb78;
+    --button-primary-hover: #38a169;
+    --button-secondary: #e2e8f0;
+    --button-secondary-hover: #cbd5e0;
+    --snake-head: #48bb78;
+    --snake-body: #38a169;
+    --food-color: #e53e3e;
+    --grid-color: #e2e8f0;
+}
+
+[data-theme="dark"] {
+    --bg-primary: #2d3748;
+    --bg-secondary: #4a5568;
+    --text-primary: #ffffff;
+    --text-secondary: #cbd5e0;
+    --card-bg: #1a202c;
+    --card-border: #2d3748;
+    --button-primary: #48bb78;
+    --button-primary-hover: #38a169;
+    --button-secondary: #2d3748;
+    --button-secondary-hover: #4a5568;
+    --snake-head: #68d391;
+    --snake-body: #48bb78;
+    --food-color: #fc8181;
+    --grid-color: #2d3748;
+}
+
+[data-theme="light"] {
+    --bg-primary: #667eea;
+    --bg-secondary: #764ba2;
+    --text-primary: #ffffff;
+    --text-secondary: #e2e8f0;
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+    --button-primary: #48bb78;
+    --button-primary-hover: #38a169;
+    --button-secondary: #e2e8f0;
+    --button-secondary-hover: #cbd5e0;
+    --snake-head: #48bb78;
+    --snake-body: #38a169;
+    --food-color: #e53e3e;
+    --grid-color: #e2e8f0;
+}
+
+/* Apply theme variables */
+body {
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    color: var(--text-primary);
+}
+
+.game-container {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+}
+
+#game-canvas {
+    background: var(--card-bg);
+    border-color: var(--card-border);
+}
+
+.btn-primary {
+    background: var(--button-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--button-primary-hover);
+}
+
+.btn-secondary {
+    background: var(--button-secondary);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--button-secondary-hover);
+}
+
+.control-btn {
+    background: var(--button-primary);
+    color: white;
+}
+
+.control-btn:hover {
+    background: var(--button-primary-hover);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(180deg);
+}
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-primary);
+}
+
+/* Accessibility: high contrast theme */
+[data-theme="high-contrast"] {
+    --bg-primary: #000000;
+    --bg-secondary: #333333;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --card-bg: #111111;
+    --card-border: #ffffff;
+    --button-primary: #ffffff;
+    --button-primary-hover: #cccccc;
+    --button-secondary: #333333;
+    --button-secondary-hover: #555555;
+    --snake-head: #00ff00;
+    --snake-body: #00cc00;
+    --food-color: #ff0000;
+    --grid-color: #333333;
+}
+
+/* System preference detection */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-primary: #2d3748;
+        --bg-secondary: #4a5568;
+        --text-primary: #ffffff;
+        --text-secondary: #cbd5e0;
+        --card-bg: #1a202c;
+        --card-border: #2d3748;
+        --snake-head: #68d391;
+        --snake-body: #48bb78;
+        --food-color: #fc8181;
+        --grid-color: #2d3748;
+    }
+}

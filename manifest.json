@@ -1,0 +1,25 @@
+{
+  "name": "Snake Game",
+  "short_name": "Snake",
+  "description": "Un jeu Snake classique et moderne avec design responsive",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#48bb78",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTk2IDE2OEMxMzIuNjg1IDE2OCAxNjIgMTM4LjY4NSAxNjIgMTAyQzE2MiA2NS4zMTQ3IDEzMi42ODUgMzYgOTYgMzZDNTkuMzE0NyAzNiAzMCA2NS4zMTQ3IDMwIDEwMkMzMCAxMzguNjg1IDU5LjMxNDcgMTY4IDk2IDE2OFoiIGZpbGw9IiM0OGJiNzgiLz48cGF0aCBkPSJNNzIgOTZDNzIgODcuMTYzNCA3OS4xNjM0IDgwIDg4IDgwQzk2LjgzNjYgODAgMTA0IDg3LjE2MzQgMTA0IDk2QzEwNCAxMDQuODM2IDk2LjgzNjYgMTEyIDg4IDExMkM3OS4xNjM0IDExMiA3MiAxMDQuODM2IDcyIDk2WiIgZmlsbD0id2hpdGUiLz48cGF0aCBkPSJNMTIwIDk2QzEyMCA4Ny4xNjM0IDEyNy4xNjMgODAgMTM2IDgwQzE0NC44MzcgODAgMTUyIDg3LjE2MzQgMTUyIDk2QzE1MiAxMDQuODM2IDE0NC44MzcgMTEyIDEzNiAxMTJDMTI3LjE2MyAxMTIgMTIwIDEwNC44MzYgMTIwIDk2WiIgZmlsbD0id2hpdGUiLz48L3N2Zz4=",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTI1NiA0NDhDMzU2LjI2OSA0NDggNDM4IDM2Ni4yNjkgNDM4IDI2NkM0MzggMTY1LjczMSAzNTYuMjY5IDg0IDI1NiA4NEMxNTUuNzMxIDg0IDc0IDE2NS43MzEgNzQgMjY2Qzc0IDM2Ni4yNjkgMTU1LjczMSA0NDggMjU2IDQ0OFoiIGZpbGw9IiM0OGJiNzgiLz48cGF0aCBkPSJNMTkyIDI1NkMxOTIgMjMxLjg4NyAyMTEuODg3IDIxMiAyMzYgMjEyQzI2MC4xMTMgMjEyIDI4MCAyMzEuODg3IDI4MCAyNTZDMjgwIDI4MC4xMTMgMjYwLjExMyAzMDAgMjM2IDMwMEMyMTEuODg3IDMwMCAxOTIgMjgwLjExMyAxOTIgMjU2WiIgZmlsbD0id2hpdGUiLz48cGF0aCBkPSJNMzIwIDI1NkMzMjAgMjMxLjg4NyAzMzkuODg3IDIxMiAzNjQgMjEyQzM4OC4xMTMgMjEyIDQwOCAyMzEuODg3IDQwOCAyNTZDNDA4IDI4MC4xMTMgMzg4LjExMyAzMDAgMzY0IDMwMEMzMzkuODg3IDMwMCAzMjAgMjgwLjExMyAzMjAgMjU2WiIgZmlsbD0id2hpdGUiLz48L3N2Zz4=",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["game", "entertainment"],
+  "lang": "fr",
+  "dir": "ltr"
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Snake Game Tests</title>
+    <script src="../src/game.js"></script>
+</head>
+<body>
+    <h1>🐍 Snake Game - Tests</h1>
+    <div id="results"></div>
+    
+    <script>
+        class SnakeGameTest {
+            constructor() {
+                this.passed = 0;
+                this.failed = 0;
+                this.results = document.getElementById('results');
+                this.tests = [
+                    this.testGameInitialization.bind(this),
+                    this.testSnakeMovement.bind(this),
+                    this.testFoodGeneration.bind(this),
+                    this.testScoreSystem.bind(this)
+                ];
+            }
+            
+            runAllTests() {
+                this.results.innerHTML += '🚀 Running Snake Game Tests...\u003cbr\u003e';
+                
+                this.tests.forEach((test, index) => {
+                    try {
+                        test();
+                        this.results.innerHTML += `✅ Test ${index + 1}: PASSED\u003cbr\u003e`;
+                        this.passed++;
+                    } catch (error) {
+                        this.results.innerHTML += `❌ Test ${index + 1}: FAILED - ${error.message}\u003cbr\u003e`;
+                        this.failed++;
+                    }
+                });
+                
+                this.results.innerHTML += `\u003cbr\u003e📊 Results: ${this.passed} passed, ${this.failed} failed\u003cbr\u003e`;
+                
+                if (this.failed === 0) {
+                    this.results.innerHTML += '🎉 All tests passed!';
+                } else {
+                    this.results.innerHTML += '💥 Some tests failed';
+                }
+            }
+            
+            testGameInitialization() {
+                const game = new SnakeGame();
+                
+                if (game.snake.length !== 3) {
+                    throw new Error(`Expected snake length 3, got ${game.snake.length}`);
+                }
+                
+                const head = game.snake[0];
+                if (head.x !== 10 || head.y !== 10) {
+                    throw new Error(`Expected head at (10,10), got (${head.x},${head.y})`);
+                }
+                
+                if (!game.food || typeof game.food.x !== 'number' || typeof game.food.y !== 'number') {
+                    throw new Error('Food not properly initialized');
+                }
+            }
+            
+            testSnakeMovement() {
+                const game = new SnakeGame();
+                const initialHead = { ...game.snake[0] };
+                
+                // Test right movement
+                game.direction = 'right';
+                game.nextDirection = 'right';
+                game.update();
+                
+                if (game.snake[0].x !== initialHead.x + 1 || game.snake[0].y !== initialHead.y) {
+                    throw new Error('Right movement failed');
+                }
+            }
+            
+            testFoodGeneration() {
+                const game = new SnakeGame();
+                const initialFood = { ...game.food };
+                
+                game.generateFood();
+                
+                if (game.food.x === initialFood.x && game.food.y === initialFood.y) {
+                    throw new Error('Food generation not working');
+                }
+            }
+            
+            testScoreSystem() {
+                const game = new SnakeGame();
+                const initialScore = game.score;
+                
+                game.score += 10;
+                game.updateScore();
+                
+                if (game.score !== initialScore + 10) {
+                    throw new Error('Score increment failed');
+                }
+            }
+        }
+        
+        // Run tests when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            const test = new SnakeGameTest();
+            test.runAllTests();
+        });
+    </script>
+</body>
+</html>
