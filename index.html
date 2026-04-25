@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Snake Game - Jeu Classique</title>
+    <meta name="description" content="Un jeu Snake classique et moderne avec design responsive">
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Snake Game</h1>
+            <div class="score-board">
+                <span class="score">Score: <span id="score">0</span></span>
+                <span class="high-score">Meilleur: <span id="high-score">0</span></span>
+            </div>
+        </header>
+
+        <main>
+            <div class="game-container">
+                <canvas id="game-canvas" width="400" height="400"></canvas>
+                
+                <div class="controls">
+                    <div class="mobile-controls">
+                        <button id="up-btn" class="control-btn">↑</button>
+                        <div>
+                            <button id="left-btn" class="control-btn">←</button>
+                            <button id="right-btn" class="control-btn">→</button>
+                        </div>
+                        <button id="down-btn" class="control-btn">↓</button>
+                    </div>
+                    
+                    <div class="desktop-controls">
+                        <p>Utilise les flèches du clavier</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-info">
+                <button id="start-btn" class="btn-primary">Commencer</button>
+                <button id="pause-btn" class="btn-secondary" disabled>Pause</button>
+                <button id="reset-btn" class="btn-secondary">Recommencer</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Développé avec ❤️ par KlawDevz</p>
+        </footer>
+    </div>
+
+    <script src="src/game.js"></script>
+</body>
+</html>

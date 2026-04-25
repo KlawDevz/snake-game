@@ -1,0 +1,29 @@
+{
+  "name": "snake-game",
+  "version": "1.0.0",
+  "description": "Un jeu Snake classique et moderne avec design responsive",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 3000 || python -m SimpleHTTPServer 3000",
+    "dev": "live-server --port=3000",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "snake",
+    "game",
+    "javascript",
+    "html5",
+    "css3",
+    "canvas"
+  ],
+  "author": "KlawDevz",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KlawDevz/snake-game"
+  },
+  "homepage": "https://snake-game-klawdevz.vercel.app",
+  "bugs": {
+    "url": "https://github.com/KlawDevz/snake-game/issues"
+  }
+}
