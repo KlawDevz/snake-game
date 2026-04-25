@@ -1,53 +1,60 @@
-# 🐍 Snake Game
+# 🐍 Snake Game — V1
 
-Jeu Snake moderne en **HTML/CSS/JavaScript vanilla**, déployé sur **Vercel**.
+Snake moderne en **HTML / CSS / JavaScript vanilla**.
+Projet statique, rapide, mobile-friendly, déployé sur **Vercel**.
 
-## 🌐 Live
+## 🌍 Live
 **https://snake-game-olive-zeta.vercel.app**
 
-## ✅ Features
-- Gameplay Snake classique
-- Responsive desktop/mobile
-- Contrôles clavier + boutons tactiles
+## ✨ Fonctionnalités
+- Gameplay Snake classique (fluide, Canvas)
+- Contrôles clavier (desktop) + boutons tactiles (mobile)
 - Score + meilleur score local
 - Leaderboard Top 10 local (`localStorage`)
-- PWA (service worker + manifest)
-- Thème clair/sombre + animations + sons
+- Thèmes visuels (clair / sombre / contraste)
+- Animations + audio
+- PWA (manifest + service worker)
+
+## 🧱 Stack
+- HTML5
+- CSS3
+- JavaScript ES6
+- Canvas API
+- Vercel
+- GitHub
 
 ## 🚀 Lancer en local
 ```bash
 cd projects/web-apps/snake
 python3 -m http.server 3000
-# puis ouvrir http://localhost:3000
+# Ouvrir http://localhost:3000
 ```
 
-## 📦 Stack
-- HTML5
-- CSS3
-- JavaScript (ES6)
-- Canvas API
-- Vercel
-- GitHub
+## 🧪 Vérification rapide
+- Ouvrir `tests/browser.test.html` (avec le serveur local actif)
+- Vérifier : start / pause / reset / collisions / score / responsive
 
 ## 📁 Structure
 ```text
 snake/
 ├── index.html
+├── manifest.json
+├── sw.js
 ├── src/
 │   ├── game.js
 │   ├── leaderboard.js
 │   ├── audio.js
 │   ├── styles.css
-│   ├── animations.css
-│   └── themes.css
-├── manifest.json
-├── sw.js
-├── tests/browser.test.html
+│   ├── themes.css
+│   └── animations.css
+├── tests/
+│   └── browser.test.html
 └── package.json
 ```
 
-## 🧪 Test rapide
-Ouvrir `tests/browser.test.html` dans le navigateur avec le serveur local actif.
+## 📌 Notes
+- **Aucune base de données** (choix volontaire)
+- Leaderboard 100% local navigateur
 
 ---
 Développé par **KlawDevz** 🜂

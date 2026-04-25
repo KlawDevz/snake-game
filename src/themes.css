@@ -1,75 +1,97 @@
-/* System theme detection */
-:root {
-    --bg-primary: #667eea;
-    --bg-secondary: #764ba2;
-    --text-primary: #ffffff;
-    --text-secondary: #e2e8f0;
-    --card-bg: #ffffff;
-    --card-border: #e2e8f0;
-    --button-primary: #48bb78;
-    --button-primary-hover: #38a169;
-    --button-secondary: #e2e8f0;
-    --button-secondary-hover: #cbd5e0;
-    --snake-head: #48bb78;
-    --snake-body: #38a169;
-    --food-color: #e53e3e;
-    --grid-color: #e2e8f0;
-}
+/* Thèmes visuels Snake */
 
-[data-theme="dark"] {
-    --bg-primary: #2d3748;
-    --bg-secondary: #4a5568;
-    --text-primary: #ffffff;
-    --text-secondary: #cbd5e0;
-    --card-bg: #1a202c;
-    --card-border: #2d3748;
-    --button-primary: #48bb78;
-    --button-primary-hover: #38a169;
-    --button-secondary: #2d3748;
-    --button-secondary-hover: #4a5568;
-    --snake-head: #68d391;
-    --snake-body: #48bb78;
-    --food-color: #fc8181;
-    --grid-color: #2d3748;
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --card-bg: rgba(15, 23, 42, 0.72);
+    --card-border: rgba(148, 163, 184, 0.2);
+    --button-primary: #22c55e;
+    --button-primary-hover: #16a34a;
+    --button-secondary: rgba(51, 65, 85, 0.85);
+    --button-secondary-hover: rgba(71, 85, 105, 0.95);
+    --snake-head: #4ade80;
+    --snake-body: #22c55e;
+    --food-color: #ef4444;
+    --grid-color: rgba(148, 163, 184, 0.18);
 }
 
 [data-theme="light"] {
-    --bg-primary: #667eea;
-    --bg-secondary: #764ba2;
-    --text-primary: #ffffff;
-    --text-secondary: #e2e8f0;
-    --card-bg: #ffffff;
-    --card-border: #e2e8f0;
-    --button-primary: #48bb78;
-    --button-primary-hover: #38a169;
-    --button-secondary: #e2e8f0;
-    --button-secondary-hover: #cbd5e0;
-    --snake-head: #48bb78;
-    --snake-body: #38a169;
-    --food-color: #e53e3e;
-    --grid-color: #e2e8f0;
+    --bg-primary: #e0f2fe;
+    --bg-secondary: #dbeafe;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-border: rgba(100, 116, 139, 0.2);
+    --button-primary: #16a34a;
+    --button-primary-hover: #15803d;
+    --button-secondary: rgba(226, 232, 240, 0.9);
+    --button-secondary-hover: rgba(203, 213, 225, 0.95);
+    --snake-head: #16a34a;
+    --snake-body: #15803d;
+    --food-color: #dc2626;
+    --grid-color: rgba(100, 116, 139, 0.18);
 }
 
-/* Apply theme variables */
+[data-theme="dark"] {
+    --bg-primary: #020617;
+    --bg-secondary: #0f172a;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --card-bg: rgba(2, 6, 23, 0.82);
+    --card-border: rgba(148, 163, 184, 0.2);
+    --button-primary: #22c55e;
+    --button-primary-hover: #16a34a;
+    --button-secondary: rgba(30, 41, 59, 0.9);
+    --button-secondary-hover: rgba(51, 65, 85, 0.95);
+    --snake-head: #4ade80;
+    --snake-body: #22c55e;
+    --food-color: #f87171;
+    --grid-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="high-contrast"] {
+    --bg-primary: #000000;
+    --bg-secondary: #121212;
+    --text-primary: #ffffff;
+    --text-secondary: #d4d4d4;
+    --card-bg: rgba(0, 0, 0, 0.92);
+    --card-border: #ffffff;
+    --button-primary: #00ff66;
+    --button-primary-hover: #00e65c;
+    --button-secondary: #222222;
+    --button-secondary-hover: #333333;
+    --snake-head: #00ff66;
+    --snake-body: #00cc52;
+    --food-color: #ff3333;
+    --grid-color: rgba(255, 255, 255, 0.2);
+}
+
 body {
-    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    background:
+        radial-gradient(circle at 10% 10%, color-mix(in srgb, var(--button-primary) 28%, transparent), transparent 42%),
+        radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--button-secondary) 30%, transparent), transparent 50%),
+        linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
     color: var(--text-primary);
 }
 
-.game-container {
+.game-container,
+.leaderboard,
+.score,
+.high-score,
+.theme-toggle {
     background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    border-color: var(--card-border);
     color: var(--text-primary);
 }
 
 #game-canvas {
-    background: var(--card-bg);
-    border-color: var(--card-border);
+    border-color: var(--grid-color);
 }
 
 .btn-primary {
     background: var(--button-primary);
-    color: white;
 }
 
 .btn-primary:hover {
@@ -86,33 +108,31 @@ body {
 }
 
 .control-btn {
-    background: var(--button-primary);
-    color: white;
+    background: var(--button-secondary);
+    border-color: var(--grid-color);
 }
 
 .control-btn:hover {
-    background: var(--button-primary-hover);
+    background: color-mix(in srgb, var(--button-primary) 24%, var(--button-secondary));
 }
 
-/* Theme toggle button */
 .theme-toggle {
     position: absolute;
     top: 20px;
     right: 20px;
-    background: var(--card-bg);
+    width: 42px;
+    height: 42px;
     border: 1px solid var(--card-border);
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    border-radius: 999px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: transform 0.2s ease;
 }
 
 .theme-toggle:hover {
-    transform: rotate(180deg);
+    transform: rotate(14deg) scale(1.03);
 }
 
 .theme-toggle svg {
@@ -121,36 +141,13 @@ body {
     fill: var(--text-primary);
 }
 
-/* Accessibility: high contrast theme */
-[data-theme="high-contrast"] {
-    --bg-primary: #000000;
-    --bg-secondary: #333333;
-    --text-primary: #ffffff;
-    --text-secondary: #cccccc;
-    --card-bg: #111111;
-    --card-border: #ffffff;
-    --button-primary: #ffffff;
-    --button-primary-hover: #cccccc;
-    --button-secondary: #333333;
-    --button-secondary-hover: #555555;
-    --snake-head: #00ff00;
-    --snake-body: #00cc00;
-    --food-color: #ff0000;
-    --grid-color: #333333;
-}
-
-/* System preference detection */
 @media (prefers-color-scheme: dark) {
-    :root {
-        --bg-primary: #2d3748;
-        --bg-secondary: #4a5568;
-        --text-primary: #ffffff;
-        --text-secondary: #cbd5e0;
-        --card-bg: #1a202c;
-        --card-border: #2d3748;
-        --snake-head: #68d391;
-        --snake-body: #48bb78;
-        --food-color: #fc8181;
-        --grid-color: #2d3748;
+    :root:not([data-theme]) {
+        --bg-primary: #020617;
+        --bg-secondary: #0f172a;
+        --text-primary: #e2e8f0;
+        --text-secondary: #94a3b8;
+        --card-bg: rgba(2, 6, 23, 0.82);
+        --card-border: rgba(148, 163, 184, 0.2);
     }
 }
